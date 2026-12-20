@@ -1,3 +1,13 @@
+<!-- omega-readiness-v1 -->
+<p><a href="https://github.com/OmegaShell/Omega"><img src="https://raw.githubusercontent.com/OmegaShell/.github/main/profile/assets/omega-ai.svg" width="48" alt="Omega"/></a></p>
+
+**Source reference · [Omega](https://github.com/OmegaShell/Omega)** · [Upstream](https://github.com/hayone1/craft-web-gateway)
+
+App launcher, proxy and AI/MCP overlay; collected, integration pending.
+
+This repository has no separate commercial release target; readiness is tracked at the parent product. Original upstream documentation and license follow.
+<!-- end omega-readiness-v1 -->
+
 # craft-web-gateway
 
 A front door for the [storytold craft apps](https://github.com/storytold) (PhotoCraft,
