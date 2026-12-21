@@ -1,0 +1,9 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ورود به امگا</title>
+<style>*{box-sizing:border-box;font:inherit}body{background:#101b31;color:white;display:grid;place-items:center;min-height:90vh;font:16px/2 Tahoma,sans-serif}form{width:min(350px,92vw);padding:28px;border:1px solid #40536c;border-radius:22px;background:#192942}input,button{width:100%;padding:7px 12px;border-radius:9px;margin:4px 0 14px;border:0}button{background:#79e0bf;cursor:pointer}h1{font-size:24px;margin:0}small{color:#add7f6}</style>
+<form id="login" method="post"><small>OmegaLab · OmegaIota</small><h1>ورود به حساب امگا</h1>
+<label>نام کاربری<input name="username" autocomplete="username" dir="ltr" required></label>
+<label>رمز عبور<input type="password" name="password" autocomplete="current-password" dir="ltr" required></label>
+<button>ورود</button><output></output></form>
+<script>
+login.onsubmit=async e=>{e.preventDefault();const r=await fetch('/lab/phase03/auth/login',{method:'POST',headers:{'X-Omega-Lab':'1','Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(login)))});if(r.ok)location.reload();else document.querySelector('output').textContent='ورود انجام نشد. اطلاعات حساب را بررسی کنید.'}
+</script></html>
