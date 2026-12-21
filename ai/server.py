@@ -48,6 +48,9 @@ class Handler(BaseHTTPRequestHandler):
         p=urlsplit(self.path).path
         method=self.command
         get=method=='GET'
+        if os.getenv('LAB_PRIVATE') == '1':
+            if not iota.authenticate(self.headers.get('Authorization','')):
+                return self.reply({},401)
         if p=='/health' and get:
             return self.reply({'alive':True})
         if get and not p.startswith(('/api','/admin')):
@@ -156,4 +159,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__=='__main__':
     replay()
-    ThreadingHTTPServer((os.getenv('BIND','127.0.0.1'),8080),Handler).serve_forever()
+    ThreadingHTTPServer((os.getenv('BIND','127.0.0.1'),int(os.getenv('PORT','8080'))),Handler).serve_forever()

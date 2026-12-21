@@ -6,3 +6,5 @@
 - برای GitHub از gh احرازهویت‌شده روی omega-chain استفاده کنید. داده و اسرار واقعی را وارد آزمون یا مخزن نکنید.
 - بررسی را از ai/server.py، ai/engine.py و ai/admin.html شروع کنید. در ai/server.py پیش از اجرای OpenCode، هویت و مجوز محصول و مدل و مالکیت گفتگو بررسی می‌شود. دسترسی مدیر مجوز جدا دارد. رزرو Phi پیش از تولید پاسخ انجام می‌شود. متن به‌صورت قطعات UTF-8 برمی‌گردد و ذخیرهٔ جفت پیام به دریافت پاسخ و آمار وابسته است.
 - نتیجهٔ اجرای محلی و آزمون ساختگی را جدا ثبت کنید. تغییر قرارداد مشترک را در گزارش هر مخزن مرتبط منعکس کنید.
+
+The isolated phase03 web demo is documented in ai/README.md. Keep credentials outside source control and preserve all other OmegaLab routes.
