@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>مدیریت | Omega AI</title>
+<link rel="icon" href="/assets/omega-ai.svg">
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:white;--ink:#172033;--line:#dce1ea;--accent:#d90c05}
+@media(prefers-color-scheme:dark){:root{--bg:#101218;--panel:#1c202a;--ink:#edf0fa;--line:#353b4a}}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1080px;padding:24px 4%;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,system-ui,sans-serif}
+header,nav,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font:700 20px Comfortaa,sans-serif;direction:ltr}
+h2{font-size:18px;margin:0 auto 0 0}
+button,input,a,span{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:5px 12px;background:var(--panel);max-width:100%;overflow-wrap:anywhere}
+button{margin-right:auto;background:var(--accent);color:white;cursor:pointer}
+section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-block:18px}
+table{width:100%;border-collapse:collapse;text-align:start;margin-top:12px}
+th,td{text-align:start;padding:9px;border-top:1px solid var(--line);overflow-wrap:anywhere;min-width:75px}
+.scroll{overflow:auto}nav{margin-top:12px}small{opacity:.8}
+</style>
+<header><img src="/assets/omega-ai.svg" width="42" alt=""><h1>Omega AI</h1>مدیریت خدمات<button id="reload">به‌روزرسانی</button></header>
+<p role="status" id="notice"></p>
+<main hidden>
+<section><div class="row"><h2>حساب‌های کاربری</h2><small id="count"></small><input type="search" id="query" placeholder="جستجوی شناسه" aria-label="جستجوی شناسه"></div>
+<div class="scroll"><table><thead><tr><th>شناسه</th><th>گفتگوها</th><th>مصرف</th><th>اعتبار</th></tr></thead><tbody id="users"></tbody></table></div></section>
+<section><h2>مدل‌های پیکربندی‌شده</h2><nav id="models"></nav></section>
+<section><h2>رویدادهای ثبت‌شده</h2><div class="scroll"><table><thead><tr><th>زمان</th><th>کاربر</th><th>عملیات</th></tr></thead><tbody id="events"></tbody></table></div></section>
+<section><h2>کنسول‌های مدیریت</h2><small>تغییرات در سامانهٔ مرجع و با مجوز همان سامانه انجام می‌شود.</small><nav id="links"></nav></section>
+</main>
+<script>
+const pick = id => document.getElementById(id)
+const main = document.querySelector('main')
+let users = []
+function rows(id,data,keys){
+  const body = pick(id)
+  body.replaceChildren()
+  for(const item of data){
+    const tr = body.insertRow()
+    for(const key of keys){
+      const cell = tr.insertCell()
+      cell.dir = 'auto'
+      cell.textContent = item[key] ?? '—'
+    }
+  }
+  if(!data.length) {
+    const cell = body.insertRow().insertCell()
+    cell.colSpan = keys.length
+    cell.textContent = 'موردی یافت نشد'
+  }
+}
+function filterUsers(){
+  const matches = users.filter(x => x.user.toLowerCase().includes(pick('query').value.trim().toLowerCase()))
+  pick('count').textContent = matches.length + ' از ' + users.length
+  rows('users',matches,['user','chats','usage','balance'])
+}
+async function refresh(){
+  const status = pick('notice')
+  main.hidden = true
+  users = []
+  pick('reload').disabled = true
+  status.textContent = 'در حال دریافت اطلاعات…'
+  try {
+    const res = await fetch('/admin/data',{cache:'no-store',redirect:'error'})
+    if([401,403].includes(res.status)){status.textContent = 'دسترسی مدیریتی لازم است.';return}
+    if(!res.ok) throw Error()
+    const data = await res.json()
+    users = data.users
+    filterUsers()
+    rows('events',data.events,['time','user','action'])
+    pick('models').replaceChildren()
+    for(const model of data.models){
+      const tag = document.createElement('span')
+      tag.textContent = model
+      tag.dir = 'ltr'
+      pick('models').append(tag)
+    }
+    pick('links').replaceChildren()
+    for(const [label,address] of Object.entries(data.links || {})){
+      let url
+      try{url = new URL(address)}catch{continue}
+      if(url.username || url.password || !(url.protocol==='https:' || (url.protocol==='http:' && ['localhost','127.0.0.1'].includes(url.hostname))))continue
+      const a = document.createElement('a')
+      a.href = url.href
+      a.rel = 'noopener noreferrer'
+      a.target = '_blank'
+      a.textContent = label
+      pick('links').append(a)
+    }
+    if(!pick('links').childElementCount)pick('links').textContent = 'پیوندی تنظیم نشده است.'
+    status.textContent = 'فقط خواندنی · آخرین دریافت ' + new Date().toLocaleTimeString('fa')
+    main.hidden = false
+  } catch {status.textContent = 'دریافت اطلاعات ناموفق بود. دوباره تلاش کنید.'}
+  finally {pick('reload').disabled = false}
+}
+pick('query').oninput = filterUsers
+pick('reload').onclick = refresh
+refresh()
+</script>
+</html>
