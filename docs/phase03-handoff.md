@@ -28,3 +28,9 @@ rpcnode.ir درخواست گفتگو را به Gateway می‌فرستد. Gatewa
 دو پایگاه SQLite تراکنش مشترک ندارند. replay رکوردهای pending دارای نتیجه را تسویه می‌کند. پس از توقف ناگهانی، held بدون نتیجه را با شناسهٔ درخواست تطبیق دهید. کلید تکرار می‌تواند از کاربر برسد و دامنهٔ یکتایی آن میان حساب‌ها نیازمند بررسی است.
 
 این نسخه برای عرضهٔ عمومی آماده نیست. Basic فقط روی loopback مجاز است. ابزارها باید بسته بمانند تا جداسازی در سطح سیستم‌عامل و مجوز اجرای ابزارها بررسی شود. آزمون زندهٔ سه سرویس خارجی و تأیید محیط staging باقی مانده است.
+
+## Current live verification — supersedes earlier mock-only results
+
+[Pages](https://omegashell.github.io/omega-phase03-preview/) · [Iota](https://omegashell.omegadn.ir/lab/phase03/iota/) · [Phi](https://omegashell.omegadn.ir/lab/phase03/finance/) · [Accounting](https://omegashell.omegadn.ir/lab/phase03/phi/)
+
+Both lab principals logged in, used SmolLM2, recovered history on reload, saved preferences and logged out. Unknown model denied (403), foreign chat hidden (404), logged-out API denied (401). Iota and Phi matched on mobile Chromium at 390 CSS px. The final OpenMeter subject totals were 5 and 2 successful requests with 95 and 98 trial units remaining. These are test snapshots. Live Keycloak, OpenFGA and OpenMeter replace the previous mocked service boundaries in this lab. Payment, invoicing, wallet ownership and production SSO remain unverified. The existing accounting app rendered for both accounts. Its ledger stays separate.

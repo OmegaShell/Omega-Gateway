@@ -8,3 +8,5 @@
 - نتیجهٔ اجرای محلی و آزمون ساختگی را جدا ثبت کنید. تغییر قرارداد مشترک را در گزارش هر مخزن مرتبط منعکس کنید.
 
 The isolated phase03 web demo is documented in ai/README.md. Keep credentials outside source control and preserve all other OmegaLab routes.
+
+آخرین وضعیت در بخش Current live verification از docs/phase03-handoff.md است. اتصال آزمایشی سه سرویس واقعی است. اسرار، نشست، دادهٔ شخصی و فایل‌های محیط را منتشر نکنید.

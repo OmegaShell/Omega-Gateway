@@ -48,7 +48,13 @@ class Handler(BaseHTTPRequestHandler):
         p=urlsplit(self.path).path
         method=self.command
         get=method=='GET'
-        if os.getenv('LAB_PRIVATE') == '1':
+        authorization=self.headers.get('Authorization','')
+        web=os.getenv('OMEGA_WEB')=='1'
+        if web:
+            import accounts
+            authorization=accounts.session(self,p)
+            if not authorization: return
+        elif os.getenv('LAB_PRIVATE') == '1':
             if not iota.authenticate(self.headers.get('Authorization','')):
                 return self.reply({},401)
         if p=='/health' and get:
@@ -59,10 +65,10 @@ class Handler(BaseHTTPRequestHandler):
             if file.is_relative_to(root) and file.is_file() and not any(x.startswith('.') for x in file.relative_to(root).parts):
                 return self.reply(file.read_bytes(),mime=mimetypes.guess_type(file)[0] or 'application/octet-stream')
             return self.reply({},404)
-        if not get:
+        if not get and not web:
             if self.headers.get('Sec-Fetch-Site','same-origin')!='same-origin' or self.headers.get('Origin', 'http://'+self.headers['Host']).split('://')[-1]!=self.headers['Host']:
                 return self.reply({},403)
-        u=iota.authenticate(self.headers.get('Authorization',''))
+        u=iota.authenticate(authorization)
         if not u: return self.reply({},401)
         admin=p in ('/admin','/admin/data')
         if not iota.allowed(u,'product','admin' if admin else 'ai'): raise PermissionError()
@@ -71,6 +77,8 @@ class Handler(BaseHTTPRequestHandler):
         if not 0<=size<=65536: return self.reply({},413)
         body=json.loads(self.rfile.read(size)) if size else {}
         if not isinstance(body,dict): raise ValueError()
+        if web and p=='/api/account' and method in ('GET','POST'):
+            return accounts.account(self,u,body)
         with connect() as c:
             def rows(sql,*args): return list(map(dict,c.execute(sql,args)))
             def audit(action): c.execute('INSERT INTO events(user,action) VALUES (?,?)',(u,action))
